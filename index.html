@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Pool Coach</title>
+<meta name="description" content="Set up the table, get the best shot with spin and speed, log makes and misses.">
+<meta name="theme-color" content="#0b3d2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pool Coach">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+<script>if (/[?&]mode=glasses/.test(location.search)) location.replace('glasses.html' + location.hash);</script>
+</head>
+<body>
+<header class="top">
+  <h1>Pool Coach</h1>
+  <div class="top-actions">
+    <button id="btnStats" class="ghost-btn">Stats</button>
+    <button id="btnGlasses" class="ghost-btn">Send to glasses</button>
+  </div>
+</header>
+<main>
+  <section class="controls">
+    <label>Game <select id="game"><option value="8">8-Ball</option><option value="9">9-Ball</option><option value="10">10-Ball</option></select></label>
+    <label id="groupWrap">I'm on <select id="group"><option value="open">Open table</option><option value="solids">Solids</option><option value="stripes">Stripes</option></select></label>
+    <label>Level <select id="skill"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option><option value="pro">Pro</option></select></label>
+  </section>
+  <div class="layout">
+    <div class="table-col">
+      <div id="tray" class="tray"></div>
+      <svg id="table" class="table" xmlns="http://www.w3.org/2000/svg" aria-label="pool table"></svg>
+      <div class="table-tools">
+        <button id="btnRandom">Random layout</button>
+        <button id="btnClear">Clear table</button>
+        <button id="btnUndo">Undo</button>
+      </div>
+    </div>
+    <div class="side-col">
+      <section class="card">
+        <h2>Recommended shot</h2>
+        <div id="recBody"><p class="muted">Thinking&hellip;</p></div>
+      </section>
+      <section class="card" id="logCard" hidden>
+        <h2>How did it go?</h2>
+        <div class="log-buttons">
+          <button id="btnMake" class="make">Make</button>
+          <button id="btnMiss" class="miss">Miss</button>
+        </div>
+        <div id="missReasons" class="reasons" hidden></div>
+        <p id="logSummary" class="muted tiny"></p>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="toast" class="toast" hidden></div>
+
+<dialog id="statsDlg">
+  <div class="dlg-head"><h2>Your stats</h2><button id="btnCloseStats" class="ghost-btn">Close</button></div>
+  <label class="tiny">Show <select id="statsScope"><option value="session">This session</option><option value="all">All sessions</option></select></label>
+  <div id="statsBody"></div>
+  <div class="dlg-actions">
+    <button id="btnNewSession">New session</button>
+    <button id="btnExport">Export JSON</button>
+    <label class="file-btn">Import JSON<input id="fileImport" type="file" accept="application/json,.json" hidden></label>
+  </div>
+</dialog>
+
+<dialog id="glassesDlg">
+  <div class="dlg-head"><h2>Send to glasses</h2><button id="glassesClose" class="ghost-btn">Close</button></div>
+  <p class="tiny">This link carries the whole table layout. The glasses page works out the same shot and walks you through the run-out: tap <b>Make</b> on the glasses and it moves on to the next ball.</p>
+  <div id="glassesQr" class="qr"></div>
+  <input id="glassesUrl" readonly>
+  <div class="dlg-actions">
+    <button id="glassesCopy">Copy link</button>
+    <button id="glassesShare">Share</button>
+    <a id="glassesOpen" class="btn-link" target="_blank" rel="noopener">Preview</a>
+  </div>
+  <p class="tiny muted">On the Meta AI app: Device settings &gt; Apps &gt; Manage &gt; Add a shortcut, then paste this link. Phone and glasses don't share storage, so the link is the bridge. Send a new link after each rack or when the layout changes.</p>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
