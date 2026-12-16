@@ -1,0 +1,13 @@
+{
+  "name": "pool-coach",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pool Coach web app: shot recommendation, shot logging, Meta Ray-Ban Display glasses view",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {}
+}
