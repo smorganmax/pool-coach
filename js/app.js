@@ -331,7 +331,8 @@ $('btnGlasses').addEventListener('click', function () {
   $('glassesOpen').href = url;
   try {
     const qr = qrcode(0, 'L');
-    qr.addData(url);
+    // Glasses only recognize Meta's install-link format, not a plain URL (see docs/GLASSES_SETUP.md).
+    qr.addData('fb-viewapp://web_app_deep_link?appName=' + encodeURIComponent('Pool Coach') + '&appUrl=' + encodeURIComponent(url));
     qr.make();
     $('glassesQr').innerHTML = qr.createSvgTag({ cellSize: 3, margin: 2, scalable: true });
   } catch (e) { $('glassesQr').textContent = 'Link too long for a QR code.'; }
