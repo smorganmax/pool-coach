@@ -1,0 +1,42 @@
+/* Meta Ray-Ban Display: 600x600 in-lens screen. Black reads as transparent on the display, so keep a black background,
+   bright high-contrast text, and very large targets. Everything is sized in vmin so 600x600 maps to 1vmin = 6px. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+#stage { width: 100vmin; height: 100vmin; margin: 0 auto; display: flex; flex-direction: column; padding: 2.5vmin; gap: 2vmin; }
+.g-head { display: flex; align-items: center; gap: 3vmin; height: 19vmin; }
+.g-ball { width: 17vmin; height: 17vmin; flex: none; }
+.g-title { font-size: 8.5vmin; font-weight: 800; line-height: 1; }
+.g-title small { display: block; font-size: 5vmin; font-weight: 600; color: #ffd34d; margin-top: 1vmin; }
+.g-mid { flex: 1; display: flex; gap: 3vmin; min-height: 0; }
+.g-mini { height: 100%; width: auto; aspect-ratio: 59 / 109; flex: none; }
+.g-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.g-tipwrap { display: flex; align-items: center; gap: 2.5vmin; }
+.g-tipwrap svg { width: 22vmin; height: 22vmin; flex: none; }
+.g-spin { font-size: 6vmin; font-weight: 800; line-height: 1.1; }
+.g-line { font-size: 5.6vmin; font-weight: 700; line-height: 1.15; }
+.g-line span { color: #8fd6ff; }
+.speed { display: flex; gap: 1.2vmin; margin-top: 1vmin; }
+.speed i { width: 7vmin; height: 3vmin; border-radius: 1vmin; background: #333; }
+.speed i.on { background: #ffd34d; }
+.g-btns { display: grid; grid-template-columns: 1fr 1fr 0.7fr; gap: 2vmin; height: 17vmin; }
+.g-btns.four { grid-template-columns: 1fr 1fr; height: auto; flex: 1; }
+button { font: inherit; color: #fff; border: 0.8vmin solid transparent; border-radius: 3vmin; font-size: 7vmin; font-weight: 900; background: #222; cursor: pointer; }
+button:focus { outline: none; border-color: #fff; box-shadow: 0 0 0 1vmin #ffd34d; }
+.b-make { background: #138a47; }
+.b-miss { background: #b52a2a; }
+.b-next { background: #2b3d8f; font-size: 5.5vmin; }
+.g-msg { font-size: 6.5vmin; font-weight: 700; line-height: 1.25; }
+.g-msg small { display: block; font-size: 4.5vmin; color: #bbb; font-weight: 500; margin-top: 2vmin; }
+.g-count { font-size: 4.5vmin; color: #bbb; text-align: right; }
+.table .rail { fill: #3a2614; }
+.table .cloth { fill: #0b4d31; }
+.table .pocket { fill: #000; }
+.table .pocket-target { fill: none; stroke: #ffd34d; stroke-width: .8; }
+.table .obline { stroke: #ffd34d; stroke-width: .9; }
+.table .aimline { stroke: #fff; stroke-width: .7; stroke-dasharray: 1.5 1; }
+.table .ghost { fill: rgba(255,255,255,.25); stroke: #fff; stroke-width: .4; }
+.table .cuepath { fill: none; stroke: #5fd7ff; stroke-width: .8; stroke-dasharray: 2 1; }
+.table .cueend { fill: rgba(95,215,255,.45); stroke: #5fd7ff; stroke-width: .5; }
+.table .cueend-zone { display: none; }
+.table .ring { fill: none; stroke: #ffd34d; stroke-width: .6; }
