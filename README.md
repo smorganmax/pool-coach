@@ -47,11 +47,21 @@ The phone and the glasses don't share storage, so **the link is the bridge**. Th
 - Open the glasses URL in a window sized to **600x600** (or responsive mode at 600x600). Use the arrow keys and Enter to try the glasses navigation.
 - To run it locally: `node tools/serve.mjs 8080` then go to http://localhost:8080/
 
+## AR shot overlay (phase 2, first slice)
+
+https://smorganmax.github.io/pool-coach/glasses-ar.html shows a camera picture with the shot drawn on top: the cue ball line, the ghost ball and contact point (red dot), the object ball path, the cue ball path after contact (curved for follow and draw), and the object ball's path with **left (pink), no (yellow) and right (blue) English**.
+
+- **Camera** uses the phone's rear camera in iPhone Safari, or the glasses camera once verified Developer Mode is on (see [docs/GLASSES_SETUP.md](docs/GLASSES_SETUP.md)). **Sample** loads a synthetic table photo. **File** opens a photo or video of your table.
+- The table is found from the cloth color automatically. If it's off, tap **Calibrate** and then tap the 4 corner pockets: top-left, top-right, bottom-right, bottom-left (as you see them).
+- **Aim: Auto** uses the coach's best pick, with throw and squirt compensated. Tap the table, or use the arrow buttons, to aim by hand. **Spin**, **Eng** (English) and **Speed** change the physics. **View** cycles between picture + lines, lines only, and hiding the button bar.
+- Physics: sliding to rolling friction (curved follow and draw, the 30-degree rule), Dr. Dave's throw model (cut- and spin-induced), squirt, and cushion rebounds with English and speed-dependent compression (js/ar/physics.js).
+
 ## Developer notes
 
 ```
 npm test          # unit tests: geometry, physics, rules, engine, codec, stats (node --test, no deps)
 npm i && npm run smoke   # headless Chrome smoke test at 390x844 and 600x600, screenshots to /workspace/pool-coach-shots
+npm run smoke:ar         # AR page: sample image, tap calibration, manual aim, fake getUserMedia camera; screenshots to /workspace/pool-coach-shots/ar
 ```
 
 There is no build step. It's plain ES modules.
@@ -75,4 +85,5 @@ There is no build step. It's plain ES modules.
 - The physics is a fast 2D approximation, not a full simulator. Paths are straight lines with no curve on follow or draw, throw only shows up as an aiming note, squirt and swerve aren't modeled, and combos, banks and caroms aren't searched as pots.
 - Make % is a model calibrated to "intermediate" accuracy. Change **Level** to match your game. Your logged stats show how it compares with your real results.
 - Sending to the glasses means opening a new link after a miss or a layout change. There's no live sync yet. Shots logged on the glasses stay on the glasses.
-- The ball positions you enter are your own estimates. Camera-based detection comes later.
+- The ball positions you enter are your own estimates.
+- AR overlay: lines are drawn on the camera picture, not pinned onto the real table seen through the lens. Ball numbers are guessed from color and are often wrong. The green 6/14 can blend into green cloth, touching balls merge into one, and positions can be off by about an inch. The aim comes from the coach's pick or from manual input; the real cue stick isn't detected yet.
