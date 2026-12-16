@@ -67,3 +67,11 @@ test('fromEvent prefills ball, pocket, layouts and the planned cue-ball end', ()
   assert.equal(s.layoutAfter.length, 3);
   assert.deepEqual(s.actualEnd, { x: 15, y: 22 });
 });
+
+import { pickMime, extFor } from '../js/session/recorder.js';
+test('recorder picks MP4 when Safari supports it, WebM otherwise', () => {
+  assert.equal(pickMime((m) => m === 'video/mp4'), 'video/mp4');
+  assert.equal(pickMime((m) => m.startsWith('video/webm')), 'video/webm;codecs=vp9');
+  assert.equal(pickMime(() => false), '');
+  assert.equal(extFor('video/mp4'), 'mp4');
+});
