@@ -9,5 +9,7 @@
     "smoke": "node tools/smoke.mjs",
     "serve": "node tools/serve.mjs"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "puppeteer-core": "^26.2.0"
+  }
 }
