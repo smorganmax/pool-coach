@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Pool Coach - Record</title>
+<meta name="theme-color" content="#0b3d2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/session.css">
+</head>
+<body>
+<header class="top">
+  <a href="./" class="ghost-btn">&larr; Coach</a>
+  <h1>Record</h1>
+  <a href="insights.html" class="ghost-btn">Insights</a>
+</header>
+<main class="rec">
+  <div class="cam" id="cam">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="overlay"></canvas>
+    <div id="recDot" class="rec-dot" hidden>&#9679; REC <span id="recTime">0:00</span></div>
+    <div id="camHint" class="cam-hint">Phone on a tripod (or a friend holding it) with the whole table in view.</div>
+  </div>
+  <div id="status" class="status">Tap Start session. The camera records each shot as its own clip.</div>
+  <div class="row">
+    <button id="bStart" class="primary">Start session</button>
+    <button id="bRack" hidden>New rack</button>
+    <button id="bEnd" hidden>End session</button>
+    <button id="bCal">Calibrate</button>
+    <button id="bAuto" class="toggle on">Auto-detect: On</button>
+  </div>
+  <div class="row manual">
+    <span class="muted">Log by hand:</span>
+    <button id="mMake" class="make">Make</button>
+    <button id="mMiss" class="miss">Miss</button>
+  </div>
+  <div id="mReasons" class="row reasons" hidden></div>
+  <section id="pending"></section>
+  <section class="card">
+    <h2>Timeline <span id="tlMeta" class="muted"></span></h2>
+    <ol id="timeline" class="timeline"></ol>
+  </section>
+  <p class="fine" id="storage"></p>
+</main>
+<dialog id="replay" class="replay">
+  <video id="rv" controls playsinline></video>
+  <div id="rvInfo" class="muted"></div>
+  <div class="row"><button id="rvClose">Close</button></div>
+</dialog>
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="js/record.js"></script>
+</body>
+</html>
