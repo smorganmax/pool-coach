@@ -9,7 +9,8 @@ button:active { transform: scale(.97); }
 select { background: #1a2b23; border: 1px solid #2f4c3d; border-radius: 8px; padding: 6px 8px; }
 .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 4px; }
 .top h1 { font-size: 20px; margin: 0; letter-spacing: .3px; }
-.top-actions { display: flex; gap: 6px; }
+.top-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.top-actions a.ghost-btn { color: var(--ink); text-decoration: none; border: 1px solid #355a47; border-radius: 10px; }
 .ghost-btn { background: transparent; border-color: #355a47; font-size: 14px; padding: 6px 10px; }
 main { padding: 0 12px; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 6px 0 8px; font-size: 14px; color: var(--muted); }
