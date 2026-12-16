@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pool Coach - Insights & Drills</title>
+<meta name="theme-color" content="#0b3d2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/session.css">
+</head>
+<body>
+<header class="top">
+  <a href="./" class="ghost-btn">&larr; Coach</a>
+  <h1>Insights</h1>
+  <a href="record.html" class="ghost-btn">Record</a>
+</header>
+<main>
+  <div id="banner"></div>
+  <section id="summary" class="card"></section>
+  <section id="weak"></section>
+  <section id="drillsSec" class="card"><h2>Drills built for you</h2><div id="genDrills" class="drills"></div>
+    <h2 style="margin-top:14px">Drill library</h2><div id="libDrills" class="drills"></div></section>
+  <section id="breakdown" class="card"></section>
+  <section id="calib" class="card"></section>
+  <section id="sessions" class="card"></section>
+</main>
+<dialog id="drillDlg" class="replay">
+  <div id="drillBody"></div>
+</dialog>
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="js/insights.js"></script>
+</body>
+</html>
