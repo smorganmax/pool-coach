@@ -24,3 +24,17 @@ export function encodeY4M(img, frames) {
   for (let f = 0; f < (frames || 30); f++) parts.push(Buffer.from('FRAME\n'), Y, U, V);
   return Buffer.concat(parts);
 }
+
+// Multi-frame Y4M (for a fake camera that shows motion). imgs: array of {width,height,data}.
+export function encodeY4MFrames(imgs, fps) {
+  const { width: w, height: h } = imgs[0];
+  const parts = [Buffer.from('YUV4MPEG2 W' + w + ' H' + h + ' F' + (fps || 15) + ':1 Ip A1:1 C420jpeg\n')];
+  for (const img of imgs) {
+    const data = img.data;
+    const Y = Buffer.alloc(w * h), U = Buffer.alloc((w / 2) * (h / 2)), V = Buffer.alloc((w / 2) * (h / 2));
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = (y * w + x) * 4; Y[y * w + x] = Math.max(0, Math.min(255, 0.257 * data[o] + 0.504 * data[o + 1] + 0.098 * data[o + 2] + 16)); }
+    for (let y = 0; y < h / 2; y++) for (let x = 0; x < w / 2; x++) { const o = ((y * 2) * w + x * 2) * 4; const r = data[o], g = data[o + 1], b = data[o + 2]; U[y * (w / 2) + x] = Math.max(0, Math.min(255, -0.148 * r - 0.291 * g + 0.439 * b + 128)); V[y * (w / 2) + x] = Math.max(0, Math.min(255, 0.439 * r - 0.368 * g - 0.071 * b + 128)); }
+    parts.push(Buffer.from('FRAME\n'), Y, U, V);
+  }
+  return Buffer.concat(parts);
+}

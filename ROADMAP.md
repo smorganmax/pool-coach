@@ -6,9 +6,9 @@ Status as of Dec 16, 2026. Each phase ships as a testable slice on GitHub Pages.
 |---|---|---|
 | 1 | Core loop: table setup, shot recommendation, shot logging, stats, glasses glance view | **Done** (slice 1) |
 | 2 | **AR shot overlay on Meta Ray-Ban Display (glasses camera via getUserMedia)** | **Active** |
-| 3 | Session recording with the iPhone camera (full racks, shot clips tied to logged shots) | Next |
-| 4 | Post-session miss analysis + adaptive drills from your miss patterns | Later |
-| 5 | Live phone <-> glasses sync (relay) and polish of the glasses glance view | Later |
+| 3 | Session recording with the iPhone camera (full racks, shot clips tied to logged shots) | **Done** (first slice) |
+| 4 | Post-session miss analysis + adaptive drills from your miss patterns | **Done** (first slice) |
+| 5 | Live phone <-> glasses sync (relay) and polish of the glasses glance view | Next |
 
 ## Phase 2: AR shot overlay (active)
 
@@ -60,3 +60,21 @@ This needs no camera and no verification, so it is the fallback if camera access
 
 ### Fallback if web camera access stalls
 Meta Wearables Device Access Toolkit (native Swift/Kotlin companion app) is the alternative path. It needs a Mac or a TestFlight pipeline and is not planned unless the web path is blocked.
+
+## Phase 3: Session recording (first slice shipped Dec 16, 2026)
+
+Shipped: record.html. MediaRecorder on the rear camera (MP4/H.264 on iPhone Safari, WebM elsewhere), cut into one clip per shot with no gap (a new recorder starts before the old one stops). Clips go to IndexedDB with a thumbnail. The shot-event detector (js/session/events.js) runs at about 3 fps on the AR vision code and diffs settled layouts: a ball gone near a pocket is a make, the cue ball gone is a scratch, and a ball gone elsewhere is "uncertain". Each detected shot is prefilled (ball, pocket, before/after layout, actual cue-ball stop) and confirmed with one tap. Manual logging, racks, a timeline with clip replay, and past-session view are included.
+
+Next for phase 3:
+- Spin and speed from video (cue-ball track right after contact), and the actual contact for misses (which side the object ball missed: over/undercut auto-labeled).
+- Clip export (share sheet) and a storage cap with auto-cleanup.
+- Test on a real table: lighting, tripod height, and how often people block the view. Tune the settle timing.
+
+## Phase 4: Analysis + drills (first slice shipped Dec 16, 2026)
+
+Shipped: insights.html. Make % by cut band, distance, corner/side, spin, speed and miss reason, each against the engine's prediction. Predicted-vs-actual table plus a maximum-likelihood skill fit (one tap to apply it to the engine). Cue-ball position error (planned stop vs actual). Top 3 weaknesses in plain language. Drills: a generator that places balls with the engine to match each weakness (cut range, distance, pocket type, spin), with a target zone and a 7/10 goal. Levels 1-5 move up or down from each set of 10. Includes a 10-drill classic library.
+
+Next for phase 4:
+- Feed drill results back into the weakness ranking (a weakness you now beat in drills drops down).
+- Trend over time (last 7 vs last 30 days).
+- Drill layouts sent to the glasses view.

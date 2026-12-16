@@ -9,7 +9,8 @@
     "smoke": "node tools/smoke.mjs",
     "serve": "node tools/serve.mjs",
     "smoke:ar": "node tools/smoke-ar.mjs",
-    "sample": "node tools/make-sample.mjs"
+    "sample": "node tools/make-sample.mjs",
+    "smoke:sessions": "node tools/smoke-sessions.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^26.2.0"

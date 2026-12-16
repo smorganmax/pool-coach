@@ -5,10 +5,12 @@ A web app that tells you **which ball to shoot, which pocket, what English and w
 - **Phone app:** https://smorganmax.github.io/pool-coach/
 - **Glasses view:** https://smorganmax.github.io/pool-coach/glasses.html
 - **AR overlay (phase 2, in progress):** https://smorganmax.github.io/pool-coach/glasses-ar.html
+- **Record a session (iPhone camera):** https://smorganmax.github.io/pool-coach/record.html
+- **Insights & drills:** https://smorganmax.github.io/pool-coach/insights.html (demo data: [insights.html?demo=1](https://smorganmax.github.io/pool-coach/insights.html?demo=1))
 
 Plans and setup: [ROADMAP.md](ROADMAP.md) | [Glasses camera setup checklist](docs/GLASSES_SETUP.md)
 
-> Slice 1: the core loop (table setup, shot recommendation and shot logging). Camera session recording, post-session miss analysis and drills come in later slices. The code has hooks ready for them (see below).
+> Shipped so far: the core loop, the first AR overlay slice, and camera session recording with post-session analysis and adaptive drills.
 
 ## What it does
 
@@ -56,12 +58,31 @@ https://smorganmax.github.io/pool-coach/glasses-ar.html shows a camera picture w
 - **Aim: Auto** uses the coach's best pick, with throw and squirt compensated. Tap the table, or use the arrow buttons, to aim by hand. **Spin**, **Eng** (English) and **Speed** change the physics. **View** cycles between picture + lines, lines only, and hiding the button bar.
 - Physics: sliding to rolling friction (curved follow and draw, the 30-degree rule), Dr. Dave's throw model (cut- and spin-induced), squirt, and cushion rebounds with English and speed-dependent compression (js/ar/physics.js).
 
+## Record a session (iPhone camera)
+
+Open **Record** (top of the home screen). Put the phone on a tripod (landscape is best) with the whole table in view, then tap **Start session**.
+
+- The rear camera records the whole session, cut into **one clip per shot** (MP4 on iPhone Safari, WebM in Chrome). Clips are saved in the browser's IndexedDB on the phone, not in localStorage, and never leave the phone.
+- The table is found from the cloth color and locked. If the yellow outline is off, tap **Calibrate**, then tap the 4 corner pockets.
+- **Auto-detect** watches the balls a few times a second. When balls move and then settle again, it compares the two layouts. A ball that vanished near a pocket counts as a make in that pocket, the cue ball vanishing counts as a scratch, and a ball that vanished away from a pocket is flagged "check this". A card then shows what it saw (for example "Made 1 ball -> top-left corner"). One tap confirms it, or tap "It was a miss" or a miss reason. "Not a shot" deletes it. Unconfirmed shots don't count in Insights.
+- **Log by hand** (Make or Miss + reason) always works, even without the camera. It also cuts a clip.
+- **New rack** splits the timeline. The **Timeline** lists every shot with its time and a **Replay** button for its clip. Past sessions are under Insights > Sessions.
+
+## Insights & drills
+
+- **Your game:** make %, what the engine predicted for the same shots, average cue-ball position error (where the plan said the cue ball would stop vs where it really stopped), and the skill level your results fit best (one tap to use it, which calibrates every recommendation to your real aim).
+- **Top 3 things to work on**, in plain language, ranked by how far below expectation you are and how many shots back it up: cut-angle bands, distance, corner vs side pockets, spin, speed, overcut/undercut habits, scratches and position.
+- **Make % by category** with the engine's prediction marked, miss reasons, and a predicted-vs-actual table.
+- **Drills built for you:** each weakness gets a drill placed with the engine (for example, a 45-60 degree cut into a corner at your distance). The diagram is to scale, shows the shot, and has a green target zone for the cue ball. Log 10 attempts. 7 of 10 moves you up a level (smaller zone, longer shot), and 4 or fewer moves you down.
+- **Drill library:** stop-shot ladder, spot shot, cut-angle ladder, side-pocket cuts, draw to zone, follow to zone, long straight-in, line-up run, L-drill, circle drill. Progress and levels are saved on the phone.
+
 ## Developer notes
 
 ```
 npm test          # unit tests: geometry, physics, rules, engine, codec, stats (node --test, no deps)
 npm i && npm run smoke   # headless Chrome smoke test at 390x844 and 600x600, screenshots to /workspace/pool-coach-shots
 npm run smoke:ar         # AR page: sample image, tap calibration, manual aim, fake getUserMedia camera; screenshots to /workspace/pool-coach-shots/ar
+npm run smoke:sessions   # Record page with a fake camera playing a synthetic shot + Insights/drills with synthetic sessions
 ```
 
 There is no build step. It's plain ES modules.
@@ -76,14 +97,22 @@ There is no build step. It's plain ES modules.
 | js/codec.js | compact layout encoding in the URL hash (phone to glasses) |
 | js/app.js, js/draw.js, js/store.js | phone UI, SVG drawing, localStorage |
 | js/glasses.js, css/glasses.css | 600x600 glasses view |
-| js/hooks.js | event bus (shot:logged, session:started, layout:changed) for the next slices |
+| js/hooks.js | event bus (shot:logged, session:started, layout:changed) |
+| js/session/events.js | shot-event detector: settle / move / settle, layout diff, make / scratch / uncertain |
+| js/session/recorder.js, js/session/clipstore.js | MediaRecorder cut into per-shot clips, IndexedDB clip store |
+| js/session/shotlog.js | shot records (prefill from a detected event) |
+| js/analysis.js | miss patterns, skill calibration, position error, top weaknesses |
+| js/drills.js | weakness-targeted drill generator, classic library, level adjust |
+| js/record.js, js/insights.js | Record and Insights pages |
 
 **Hooks for the next slices:** sessions have a reserved `media` field for camera recordings. Every logged shot stores the layout, the recommended option, its predicted make % and the result, which is what the miss analysis and drill generator will read. `hooks.on('shot:logged', ...)` lets a recorder tag video timestamps.
 
-## Known limitations (slice 1)
+## Known limitations
 
 - The physics is a fast 2D approximation, not a full simulator. Paths are straight lines with no curve on follow or draw, throw only shows up as an aiming note, squirt and swerve aren't modeled, and combos, banks and caroms aren't searched as pots.
 - Make % is a model calibrated to "intermediate" accuracy. Change **Level** to match your game. Your logged stats show how it compares with your real results.
 - Sending to the glasses means opening a new link after a miss or a layout change. There's no live sync yet. Shots logged on the glasses stay on the glasses.
 - The ball positions you enter are your own estimates.
 - AR overlay: lines are drawn on the camera picture, not pinned onto the real table seen through the lens. Ball numbers are guessed from color and are often wrong. The green 6/14 can blend into green cloth, touching balls merge into one, and positions can be off by about an inch. The aim comes from the coach's pick or from manual input; the real cue stick isn't detected yet.
+- Session recording: auto-detect needs the whole table in view from a fixed phone, decent even light, and balls that don't touch. A person standing over the table hides balls. The detector waits for the table to settle and ignores views that clear up again, but a ball hidden at the moment things settle shows up as "check this". Ball numbers come from color and can be wrong, so the prefilled ball may need a fix. It sees *that* a ball dropped, not *how* (no spin/speed from video yet); spin and speed on auto shots are the engine's plan for that shot.
+- Clips live in this browser on this phone. Safari can clear site data for web pages you haven't opened in weeks unless the app is added to the home screen. Export/backup of clips isn't built yet. About 1-2 MB per shot clip.
