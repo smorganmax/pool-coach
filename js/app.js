@@ -138,6 +138,7 @@ function logShot(result, reason) {
     id: 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: new Date().toISOString(), game: data.settings.game,
     ballId: o.ballId, pocketId: o.pocketId, cut: Math.round(o.cut * 10) / 10, dCG: Math.round(o.dCG), dOP: Math.round(o.dOP),
     speed: o.speed, vert: o.vert, side: o.side, predicted: Math.round(o.make * 1000) / 1000, recommended: sel === 0,
+    pocketType: pocketById(o.pocketId).type, predEnd: o.cueEnd && !o.scratch ? { x: Math.round(o.cueEnd.x * 10) / 10, y: Math.round(o.cueEnd.y * 10) / 10 } : null, source: 'manual',
     result: result, reason: reason || null, layout: data.layout.balls.map(function (b) { return [b.id, Math.round(b.x * 10) / 10, Math.round(b.y * 10) / 10]; }),
   };
   pushUndo({ sessionId: s.id, shotId: shot.id });
