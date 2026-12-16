@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pool Coach AR</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/ar.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" aria-label="camera view with shot overlay"></canvas>
+  <div id="hud" class="hud" aria-live="polite"></div>
+  <div id="status" class="status"></div>
+  <div id="legend" class="legend" hidden><span class="lg l">left</span><span class="lg n">none</span><span class="lg r">right</span> English</div>
+  <nav id="bar" class="bar">
+    <div class="row">
+      <button data-nav id="bCam">Camera</button>
+      <button data-nav id="bSample">Sample</button>
+      <button data-nav id="bFile">File</button>
+      <button data-nav id="bCal">Calibrate</button>
+      <button data-nav id="bAim">Aim: Auto</button>
+    </div>
+    <div class="row">
+      <button data-nav id="bLeft" aria-label="rotate aim left">&#9664;</button>
+      <button data-nav id="bRight" aria-label="rotate aim right">&#9654;</button>
+      <button data-nav id="bSpin">Spin: Auto</button>
+      <button data-nav id="bEng">Eng: None</button>
+      <button data-nav id="bSpeed">Speed: Auto</button>
+      <button data-nav id="bView">View</button>
+    </div>
+  </nav>
+  <input id="file" type="file" accept="image/*,video/*" hidden>
+  <video id="video" playsinline muted autoplay hidden></video>
+</main>
+<script type="module" src="js/ar/ar-app.js"></script>
+</body>
+</html>
