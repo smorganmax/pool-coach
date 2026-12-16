@@ -4,6 +4,9 @@ A web app that tells you **which ball to shoot, which pocket, what English and w
 
 - **Phone app:** https://smorganmax.github.io/pool-coach/
 - **Glasses view:** https://smorganmax.github.io/pool-coach/glasses.html
+- **AR overlay (phase 2, in progress):** https://smorganmax.github.io/pool-coach/glasses-ar.html
+
+Plans and setup: [ROADMAP.md](ROADMAP.md) | [Glasses camera setup checklist](docs/GLASSES_SETUP.md)
 
 > Slice 1: the core loop (table setup, shot recommendation and shot logging). Camera session recording, post-session miss analysis and drills come in later slices. The code has hooks ready for them (see below).
 
@@ -21,7 +24,7 @@ A web app that tells you **which ball to shoot, which pocket, what English and w
    You get: the ball, the pocket, the aim line and ghost ball, the cue-tip spot (the red dot on the cue-ball face), the speed, where the cue ball should end up, a plain-language reason, up to 4 alternatives and a full **run-out plan** with its odds. When the odds are low, it suggests a **safety** or a **one-rail kick**.
 3. **Log it.** Tap **Make** or **Miss**. For a miss, pick overcut, undercut, position error, kick/wrong ball or scratch. The cut angle, distances, spin and speed fill in from the diagram. A make removes the ball and moves the cue ball to the predicted spot. Drag it if it really stopped somewhere else. **Undo** is always there.
 4. **Stats** show your make % overall, by cut angle, by distance and by spin, along with your miss reasons. They also show what a player at your level would be expected to make on those same shots. Use **Export JSON** / **Import JSON** to back up or move your data. Sessions are stored on the phone (localStorage).
-5. **Send to glasses** creates a link (and a QR code) that holds the whole layout. On the glasses page, **MAKE** pockets the ball, moves the cue ball and shows the next shot, so one link walks you through the rack.
+5. **Send to glasses** creates a link (and an install QR code the glasses can scan) that holds the whole layout. On the glasses page, **MAKE** pockets the ball, moves the cue ball and shows the next shot, so one link walks you through the rack.
 
 ## Add it to your iPhone home screen
 
