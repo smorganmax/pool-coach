@@ -105,5 +105,5 @@ export function makeProbability(o) {
   const cosC = Math.cos(rad(o.cutDeg));
   const allowed = alphaOb / (1 + o.dCG / (BALL_D * cosC));
   const sigma = o.sigmaDeg * (1 + 0.8 * Math.sin(rad(o.cutDeg)));
-  return Math.min(0.99, erf(allowed / (sigma * Math.SQRT2)));
+  return Math.min(0.97, erf(allowed / (sigma * Math.SQRT2)));
 }

@@ -263,6 +263,44 @@ export function suggestSafety(state) {
   return best;
 }
 
+
+// One-rail kick when there is no direct line to any legal ball: mirror the ball across each cushion.
+export function suggestKick(state) {
+  const balls = state.balls;
+  const cue = balls.find(function (b) { return b.id === 0; });
+  if (!cue) return null;
+  const legal = legalTargets(balls, state.rules);
+  const rails = [
+    { name: 'left', m: function (p) { return { x: 2 * R - p.x, y: p.y }; } },
+    { name: 'right', m: function (p) { return { x: 2 * (TABLE.W - R) - p.x, y: p.y }; } },
+    { name: 'top', m: function (p) { return { x: p.x, y: 2 * R - p.y }; } },
+    { name: 'bottom', m: function (p) { return { x: p.x, y: 2 * (TABLE.L - R) - p.y }; } },
+  ];
+  let best = null;
+  legal.forEach(function (ob) {
+    rails.forEach(function (rl) {
+      const mp = rl.m(ob);
+      const d = sub(mp, cue);
+      let t;
+      if (rl.name === 'left') t = (R - cue.x) / d.x;
+      else if (rl.name === 'right') t = (TABLE.W - R - cue.x) / d.x;
+      else if (rl.name === 'top') t = (R - cue.y) / d.y;
+      else t = (TABLE.L - R - cue.y) / d.y;
+      if (!(t > 0 && t < 1)) return;
+      const hit = add(cue, mul(d, t));
+      if (!inBounds(hit, 0.01)) return;
+      if (POCKETS.some(function (p) { return dist(p, hit) < 3; })) return;
+      const ign = [0, ob.id];
+      if (pathBlockers(cue, hit, balls, ign).length || pathBlockers(hit, ob, balls, ign, BALL_D * 0.9).length) return;
+      const length = dist(cue, hit) + dist(hit, ob);
+      if (!best || length < best.length) best = { ballId: ob.id, rail: rl.name, railPoint: hit, path: [{ x: cue.x, y: cue.y }, hit, { x: ob.x, y: ob.y }], length: length };
+    });
+  });
+  if (best) best.text = 'Kick: there is no direct line. Go one rail off the ' + best.rail + ' cushion (aim at the marked spot, no English, medium speed) to hit the ' +
+    ballInfo(best.ballId).label + ' and avoid the foul.';
+  return best;
+}
+
 // Greedy run-out plan: take the best shot, move the cue ball to its predicted stop, remove the ball, repeat.
 export function planRunout(state, maxSteps) {
   const steps = [];
@@ -299,6 +337,7 @@ export function recommend(state, opts) {
   }
   const best = alternatives[0] || null;
   const safety = (!best || best.make < 0.4) ? suggestSafety(state) : null;
+  const kick = (!best || best.make < 0.4) && !safety ? suggestKick(state) : null;
   const plan = o.plan === false || !best ? null : planRunout(state, 15);
-  return { best: best, alternatives: alternatives, safety: safety, plan: plan, legal: r.legal, considered: r.options.length };
+  return { best: best, alternatives: alternatives, safety: safety, kick: kick, plan: plan, legal: r.legal, considered: r.options.length };
 }

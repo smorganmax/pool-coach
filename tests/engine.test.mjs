@@ -114,12 +114,12 @@ test('position play beats a slightly easier pot that leaves nothing', () => {
 });
 
 test('safety is suggested when no good shot exists', () => {
-  // cue ball hidden behind a wall of balls from the 1
-  const balls = [{ id: 0, x: 25, y: 95 }, { id: 1, x: 25, y: 10 }, { id: 2, x: 21, y: 90 }, { id: 3, x: 25, y: 90 }, { id: 4, x: 29, y: 90 }, { id: 5, x: 17, y: 92 }, { id: 6, x: 33, y: 92 }];
+  // the 1 is tucked behind a wall of balls near the top rail
+  const balls = [{ id: 0, x: 30, y: 90 }, { id: 1, x: 25, y: 8 }, { id: 2, x: 21, y: 16 }, { id: 3, x: 25, y: 15 }, { id: 5, x: 30, y: 17 }];
   const r = recommend(S(balls));
   assert.ok(!r.best || r.best.make < 0.4);
-  const s = suggestSafety(S(balls));
-  assert.ok(s === null || typeof s.text === 'string');
+  assert.ok(r.safety || r.kick, 'offers a safety or a kick');
+  if (r.kick) { assert.equal(r.kick.ballId, 1); assert.ok(r.kick.text.includes('Kick')); }
 });
 
 test('engine is fast enough for a phone (full 8-ball rack under 1.5 s in node)', () => {
