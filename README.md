@@ -8,6 +8,8 @@ A web app that tells you **which ball to shoot, which pocket, what English and w
 - **Record a session (iPhone camera):** https://smorganmax.github.io/pool-coach/record.html
 - **Insights & drills:** https://smorganmax.github.io/pool-coach/insights.html (demo data: [insights.html?demo=1](https://smorganmax.github.io/pool-coach/insights.html?demo=1))
 
+- **Table tuning (AR page):** https://smorganmax.github.io/pool-coach/glasses-ar.html?tune=1
+
 Plans and setup: [ROADMAP.md](ROADMAP.md) | [Glasses camera setup checklist](docs/GLASSES_SETUP.md)
 
 > Shipped so far: the core loop, the first AR overlay slice, and camera session recording with post-session analysis and adaptive drills.
@@ -76,12 +78,17 @@ Open **Record** (top of the home screen). Put the phone on a tripod (landscape i
 - **Drills built for you:** each weakness gets a drill placed with the engine (for example, a 45-60 degree cut into a corner at your distance). The diagram is to scale, shows the shot, and has a green target zone for the cue ball. Log 10 attempts. 7 of 10 moves you up a level (smaller zone, longer shot), and 4 or fewer moves you down.
 - **Drill library:** stop-shot ladder, spot shot, cut-angle ladder, side-pocket cuts, draw to zone, follow to zone, long straight-in, line-up run, L-drill, circle drill. Progress and levels are saved on the phone.
 
+## Table tuning (rail calibration)
+
+Tables play differently off the rails. At the start of a session, open the AR page and tap **Tune rails** (next to Calibrate). Shoot 3-5 no-English balls into a rail. The camera captures each one, or tap where the ball started, where it hit the rail, and where it ended. The page draws the predicted rebound (yellow dashed) against the actual one (green) and shows the running offset, e.g. "Playing 2.9° short". **Save for session** stores it; every rail rebound in the app then shifts by that offset: recommendations, position play, safeties and kicks on the phone and glasses, and the AR bank and rail lines. The phone shows a "Table tuning" badge with a Reset button. Bad taps are dropped (outliers) and the offset is capped at 8°.
+
 ## Developer notes
 
 ```
 npm test          # unit tests: geometry, physics, rules, engine, codec, stats (node --test, no deps)
 npm i && npm run smoke   # headless Chrome smoke test at 390x844 and 600x600, screenshots to /workspace/pool-coach-shots
 npm run smoke:ar         # AR page: sample image, tap calibration, manual aim, fake getUserMedia camera; screenshots to /workspace/pool-coach-shots/ar
+npm run smoke:tuning     # Tune rails flow, saved bias shifts AR paths and recommendations, badges, reset
 npm run smoke:sessions   # Record page with a fake camera playing a synthetic shot + Insights/drills with synthetic sessions
 ```
 

@@ -9,6 +9,7 @@ Status as of Dec 16, 2026. Each phase ships as a testable slice on GitHub Pages.
 | 3 | Session recording with the iPhone camera (full racks, shot clips tied to logged shots) | **Done** (first slice) |
 | 4 | Post-session miss analysis + adaptive drills from your miss patterns | **Done** (first slice) |
 | 5 | Live phone <-> glasses sync (relay) and polish of the glasses glance view | Next |
+| 6 | **Table tuning: start-of-session no-English rail shots bias the night's rail rebounds** | **Done** (first slice, Dec 19, 2026) |
 
 ## Phase 2: AR shot overlay (active)
 
@@ -78,3 +79,23 @@ Next for phase 4:
 - Feed drill results back into the weakness ranking (a weakness you now beat in drills drops down).
 - Trend over time (last 7 vs last 30 days).
 - Drill layouts sent to the glasses view.
+
+## Phase 6: Table tuning (first slice shipped Dec 19, 2026)
+
+Why: cushions differ from table to table (cloth, humidity, cushion rubber, temperature), so a rail can "play short" (the ball comes off steeper than angle-in = angle-out) or "play long" (it runs farther along the rail). One measured offset for the night makes position play, kicks, safeties and AR bank/rail lines match the table in front of you.
+
+How it works:
+1. **Start-of-session calibration.** On the AR page (`glasses-ar.html`), after the 4 corners are set (or any time), tap **Tune rails**. Shoot 3-5 balls with no English into a rail.
+2. **Marking each shot.** Either the camera captures it (it follows the cue ball while it moves and, once it settles, finds the rail hit from the tracked path), or tap 3 points: where the cue ball started, where it hit the rail, and where it stopped (or any point on its path after the rail). A camera capture can be rejected with **Redo shot** and re-marked by tapping.
+3. **Measuring.** For each shot the incoming direction gives the predicted no-English rebound (angle out = angle in, measured from the rail normal). The actual outgoing direction gives the actual angle. offset = actual - predicted, in degrees: negative = short, positive = long. The canvas draws the predicted rebound (yellow dashed) and the actual rebound (green) with a per-shot and running readout, e.g. "Playing 2.9° short".
+4. **Combining shots.** Median first; with 3+ shots, any shot more than 3° from the median is dropped as a bad tap; the rest are averaged; the result is clamped to ±8°.
+5. **Saving.** **Save for session** stores the offset, timestamp, shot list and optional table label in localStorage (`poolcoach.tuning.v1`). **Reset** / **Reset tuning** returns to neutral.
+6. **Bias everywhere.** The saved offset rotates every rail rebound by that many degrees in the recommendation engine's rail simulation (`js/sim.js` rebound, used for cue-ball position after rails, safeties and kicks) and in the AR physics cushion bounce (`js/ar/physics.js` cushionBounce, used for bank paths and cue-ball rail rebounds). With no tuning (0°) both models are exactly as before.
+
+Where it shows: `glasses-ar.html` (Tune rails button, badge "Rails: ..."), `index.html` (badge with Tune rails link and Reset), `glasses.html` (small "RAILS: ..." label).
+
+Limitations / next:
+- One offset for all rails and all speeds. Real cushions vary with speed (faster hits rebound shorter) and per rail; a per-rail or speed-dependent fit could come later.
+- Camera auto-capture samples about 3 times a second, so the exact rail contact is estimated from the nearest tracked point; tap-to-adjust is the fallback.
+- The tuning is stored per browser. The phone and the glasses do not share localStorage, so until live sync exists the glasses must be tuned on the glasses (or the offset carried some other way).
+- Tuning does not expire by itself; reset it when you change tables.
