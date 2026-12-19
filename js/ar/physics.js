@@ -6,6 +6,8 @@
 // and reproduces the 30-degree rule. Ball-ball throw uses Dr. Dave Alciatore's friction model.
 import { TABLE, R, BALL_D, POCKETS, sub, add, mul, dot, len, norm, dist, rotate, deg, rad, clamp } from '../geometry.js';
 
+import { getOffsetDeg, biasReboundDir } from '../tuning.js';
+
 export const PHYS = {
   g: 386.09, // in/s^2
   muSlide: 0.2, // ball-cloth sliding friction
@@ -66,6 +68,9 @@ export function cushionBounce(v, w, s, n) {
   const vNew = add(add(mul(vt, 0.93), mul(tHat, push)), mul(n, e * speedN));
   const wn = dot(w, n);
   const wNew = add(sub(w, mul(n, wn)), mul(n, -0.3 * wn));
+  // table tuning: shift the rebound angle by the measured session offset (0 = unchanged)
+  const tune = getOffsetDeg();
+  if (tune) { const wall = Math.abs(n.x) > 0.5 ? 'x' : 'y'; vNew = biasReboundDir(vNew, wall, tune); }
   return { v: vNew, w: wNew, s: s * 0.55 };
 }
 

@@ -1,5 +1,6 @@
 // Simplified 2D rolling-ball simulation: straight segments, cushion rebounds with English, pockets, first ball contact.
 import { TABLE, R, BALL_D, POCKETS, sub, add, mul, dot, norm, segPointDist } from './geometry.js';
+import { getOffsetDeg, biasReboundDir } from './tuning.js';
 
 export const RAIL_ENERGY = 0.62; // fraction of remaining roll distance kept after a cushion
 export const ENGLISH_RAIL = 0.35; // how hard side spin bends the rebound along the rail
@@ -8,7 +9,8 @@ function captureRadius(p) { return p.type === 'corner' ? 2.6 : 2.3; }
 
 // English convention: side > 0 is right English (tip right of center), side < 0 is left English.
 // Off a cushion right English pushes the ball toward the shooter's right of its travel direction.
-export function rebound(dIn, wall, side) {
+// o: optional tuning offset in degrees (defaults to the saved session tuning; 0 = unchanged).
+export function rebound(dIn, wall, side, o) {
   let d = wall === 'x' ? { x: -dIn.x, y: dIn.y } : { x: dIn.x, y: -dIn.y };
   if (side) {
     const right = { x: -dIn.y, y: dIn.x }; // visual right in y-down coordinates
@@ -16,6 +18,8 @@ export function rebound(dIn, wall, side) {
     else d = { x: d.x + side * ENGLISH_RAIL * right.x * 2, y: d.y };
     d = norm(d);
   }
+  const tune = o === undefined ? getOffsetDeg() : o;
+  if (tune) d = biasReboundDir(d, wall, tune);
   return d;
 }
 
