@@ -23,6 +23,7 @@
       <button data-nav id="bSample">Sample</button>
       <button data-nav id="bFile">File</button>
       <button data-nav id="bCal">Calibrate</button>
+      <button data-nav id="bTune" aria-label="Tune rails">Tune rails</button>
       <button data-nav id="bAim">Aim: Auto</button>
     </div>
     <div class="row">
@@ -34,6 +35,19 @@
       <button data-nav id="bView">View</button>
     </div>
   </nav>
+  <nav id="tuneBar" class="bar tune" hidden>
+    <div class="row">
+      <button data-nav id="tAccept" hidden>Use this shot</button>
+      <button data-nav id="tRedo">Redo shot</button>
+      <button data-nav id="tUndo">Undo last</button>
+      <button data-nav id="tSave">Save for session</button>
+    </div>
+    <div class="row">
+      <button data-nav id="tReset">Reset tuning</button>
+      <button data-nav id="tDone">Done</button>
+    </div>
+  </nav>
+  <div id="tuneBadge" class="tune-badge" hidden></div>
   <input id="file" type="file" accept="image/*,video/*" hidden>
   <video id="video" playsinline muted autoplay hidden></video>
 </main>

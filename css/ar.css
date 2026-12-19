@@ -16,3 +16,10 @@ html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family
 .row button:focus { outline: none; border-color: #fff; box-shadow: 0 0 0 .6vmin #ffd34d; }
 .row button.on { background: #1f6f45; }
 .bar.calib { opacity: .12; pointer-events: none; }
+
+/* table tuning */
+.tune-badge { position: absolute; top: 1.5vmin; right: 1.5vmin; font-size: 3vmin; font-weight: 800; color: #ffd34d; background: rgba(0,0,0,.6); border: .4vmin solid #ffd34d; border-radius: 2vmin; padding: .6vmin 1.6vmin; }
+.bar.tune button { font-size: 2.9vmin; }
+.status { z-index: 2; }
+.stage.tuning .status, #stage.tuning .status { top: auto; bottom: calc(126px + 1.5vmin); font-size: 3vmin; background: rgba(0,0,0,.55); border-radius: 1.5vmin; padding: .5vmin 1vmin; }
+.bar .row button { font-size: 2.8vmin; padding-left: 0; padding-right: 0; }
