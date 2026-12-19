@@ -6,6 +6,7 @@ import { tableSvg, ballSvg, tipSvg, TABLE_VIEWBOX } from './draw.js';
 import { ballInfo, rulesAfterPocket } from './rules.js';
 import { demoLayout } from './layouts.js';
 import { MISS_REASONS } from './stats.js';
+import * as tuning from './tuning.js';
 
 const stage = document.getElementById('stage');
 const GKEY = 'poolcoach.glasses.v1';
@@ -61,6 +62,7 @@ function render() {
     '<div class="g-info"><div class="g-tipwrap">' + tipSvg(o.tip, 130) + '<div class="g-spin">' + spinWord(o) + '</div></div>' +
     '<div class="g-line">SPEED: ' + SPEEDS[sp].label.toUpperCase() + '<div class="speed">' + [0, 1, 2].map(function (i) { return '<i class="' + (i <= sp ? 'on' : '') + '"></i>'; }).join('') + '</div></div>' +
     '<div class="g-line">CB \u2192 <span>' + (o.scratch ? 'SCRATCH RISK' : (o.next && o.next.ball ? 'shape on ' + o.next.ball : 'safe spot')) + '</span></div>' + count + '</div></div>' +
+    tuneLabel() +
     '<div class="g-btns"><button data-nav id="bMake" class="b-make">MAKE</button><button data-nav id="bMiss" class="b-miss">MISS</button>' +
     '<button data-nav id="bNext" class="b-next">' + (rec.alternatives.length > 1 ? 'ALT ' + (alt + 1) + '/' + rec.alternatives.length : 'ALT') + '</button></div>';
   focusFirst();
@@ -108,3 +110,7 @@ document.addEventListener('keydown', function (e) {
 window.addEventListener('hashchange', fromHash);
 fromHash();
 window.__poolGlasses = { get rec() { return rec; } };
+
+// table tuning: recompute when it changes; show a small label when tuned
+function tuneLabel() { return tuning.isTuned() ? '<div class="g-tune">RAILS: ' + tuning.getTuning().label.toUpperCase() + '</div>' : ''; }
+tuning.onTuningChange(function () { if (st) rec = recommend(st); render(); });

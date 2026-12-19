@@ -8,6 +8,7 @@ import { tableSvg, ballSvg, tipSvg, TABLE_VIEWBOX } from './draw.js';
 import { randomLayout, demoLayout } from './layouts.js';
 import * as store from './store.js';
 import { emit } from './hooks.js';
+import * as tuning from './tuning.js';
 import qrcode from '../vendor/qrcode.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -354,3 +355,15 @@ renderControls();
 update();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
 window.__poolCoach = { get rec() { return rec; }, get data() { return data; }, get seq() { return seq; } }; // for tests
+
+// table tuning badge
+function renderTuneBadge() {
+  const el = $('tuneBadge');
+  if (!el) return;
+  el.hidden = !tuning.isTuned();
+  if (!el.hidden) $('tuneText').textContent = 'Table tuning: ' + tuning.getTuning().label + ' (' + tuning.getTuning().n + ' rail shot' + (tuning.getTuning().n > 1 ? 's' : '') + ')';
+}
+if ($('tuneReset')) $('tuneReset').addEventListener('click', function () { tuning.resetTuning(); });
+tuning.onTuningChange(function () { renderTuneBadge(); update(); });
+window.addEventListener('pageshow', function () { tuning.loadTuning(); renderTuneBadge(); });
+renderTuneBadge();

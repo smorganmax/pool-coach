@@ -95,3 +95,7 @@ td.bar i { display: block; height: 10px; background: var(--make); border-radius:
 .recent, .misses { padding-left: 18px; margin: 4px 0; font-size: 14px; }
 .recent li.make { color: #9fe0b8; }
 .recent li.miss { color: #ffb4a8; }
+
+.tune-badge { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; margin: 0 0 8px; padding: 6px 10px; border: 1px solid var(--accent); border-radius: 10px; color: var(--accent); }
+.tune-badge a { color: var(--accent); }
+.tune-badge button.small { font-size: 12px; padding: 3px 8px; }

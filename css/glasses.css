@@ -40,3 +40,5 @@ button:focus { outline: none; border-color: #fff; box-shadow: 0 0 0 1vmin #ffd34
 .table .cueend { fill: rgba(95,215,255,.45); stroke: #5fd7ff; stroke-width: .5; }
 .table .cueend-zone { display: none; }
 .table .ring { fill: none; stroke: #ffd34d; stroke-width: .6; }
+
+.g-tune { font-size: 3.2vmin; font-weight: 800; color: #ffd34d; text-align: center; }
