@@ -65,7 +65,7 @@ export function cushionBounce(v, w, s, n) {
   const tr = sub(right, mul(n, dot(right, n)));
   const tHat = len(tr) > 1e-6 ? norm(tr) : { x: -n.y, y: n.x };
   const push = Math.sign(s) * Math.min(Math.abs(s) * 0.35, PHYS.muCushion * (1 + e) * speedN);
-  const vNew = add(add(mul(vt, 0.93), mul(tHat, push)), mul(n, e * speedN));
+  let vNew = add(add(mul(vt, 0.93), mul(tHat, push)), mul(n, e * speedN));
   const wn = dot(w, n);
   const wNew = add(sub(w, mul(n, wn)), mul(n, -0.3 * wn));
   // table tuning: shift the rebound angle by the measured session offset (0 = unchanged)
